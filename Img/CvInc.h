@@ -68,7 +68,7 @@ Created : 2018-08-07
 
 // Temporary workaround because many conversions from C to C++ types are disabled by default after OpenCV 4.2.0...
 #ifndef DISABLE_OPENCV_C_API_CTORS
-#if (CV_MAJOR_VERSION >= 4)
+#if (CV_MAJOR_VERSION == 4)
 #if (CV_MINOR_VERSION >= 2)
 #ifndef CV__ENABLE_C_API_CTORS
 #define CV__ENABLE_C_API_CTORS
@@ -77,10 +77,20 @@ Created : 2018-08-07
 #define CV__SKIP_MESSAGE_MALFORMED_C_API_CTORS
 #endif // !CV__SKIP_MESSAGE_MALFORMED_C_API_CTORS
 #endif // (CV_MINOR_VERSION >= 2)
-#endif // (CV_MAJOR_VERSION >= 4)
+#endif // (CV_MAJOR_VERSION == 4)
 #endif // !DISABLE_OPENCV_C_API_CTORS
 
-#if (CV_MAJOR_VERSION >= 2)
+#if (CV_MAJOR_VERSION >= 5)
+#  ifndef __cplusplus
+#    warning "OpenCV 5 requires C++ for the Extensions OpenCV helpers."
+#  endif
+#  include <opencv2/core.hpp>
+#  include <opencv2/imgproc.hpp>
+#  include <opencv2/highgui.hpp>
+#  include <opencv2/imgcodecs.hpp>
+#  include <opencv2/videoio.hpp>
+#elif (CV_MAJOR_VERSION >= 2)
+// Keep the existing OpenCV 2–4 include block here.
 // To try to solve cvRound() undefined problem in C mode in OpenCV 3.1.0...
 // After OpenCV 3.2.0, C mode will probably not build any more due to several problems in core OpenCV headers...
 // Starting with OpenCV 4.0.0, most of the C headers have been removed...

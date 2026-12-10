@@ -16,6 +16,7 @@ Created : 2009-03-27
 #include "OSTime.h"
 #include "CvInc.h"
 
+#if (CV_MAJOR_VERSION < 5)
 inline void CvCycleColors(int* pColorid, CvScalar* pColor, CvScalar defaultcolor)
 {
 	(*pColorid)++;
@@ -72,6 +73,7 @@ inline void CvCycleColors(int* pColorid, CvScalar* pColor, CvScalar defaultcolor
 		break;
 	}
 }
+#endif // (CV_MAJOR_VERSION < 5)
 
 #ifdef __cplusplus
 inline void CycleColorsMat(int& colorid, cv::Scalar& color, cv::Scalar defaultcolor)
@@ -132,6 +134,7 @@ inline void CycleColorsMat(int& colorid, cv::Scalar& color, cv::Scalar defaultco
 }
 #endif // __cplusplus
 
+#if (CV_MAJOR_VERSION < 5)
 inline int CopyOverlay(IplImage* overlayimg, IplImage* destimg)
 {
 	int i = overlayimg->imageSize-3;
@@ -149,6 +152,7 @@ inline int CopyOverlay(IplImage* overlayimg, IplImage* destimg)
 
 	return EXIT_SUCCESS;
 }
+#endif // (CV_MAJOR_VERSION < 5)
 
 #ifdef __cplusplus
 inline int CopyOverlayMat(cv::Mat& overlayimg, cv::Mat& destimg)
@@ -170,6 +174,7 @@ inline int CopyOverlayMat(cv::Mat& overlayimg, cv::Mat& destimg)
 }
 #endif // __cplusplus
 
+#if (CV_MAJOR_VERSION < 5)
 inline int CopyResizeScale(IplImage* srcimg, IplImage* destimg, BOOL bCropOnResize)
 {
 	IplImage* resizedimg = NULL;
@@ -258,6 +263,7 @@ inline int CopyResizeScale(IplImage* srcimg, IplImage* destimg, BOOL bCropOnResi
 
 	return EXIT_SUCCESS;
 }
+#endif // (CV_MAJOR_VERSION < 5)
 
 #ifdef __cplusplus
 inline int CopyResizeScaleMat(cv::Mat& srcimg, cv::Mat& destimg, bool bCropOnResize)
@@ -342,6 +348,7 @@ inline int CopyResizeScaleMat(cv::Mat& srcimg, cv::Mat& destimg, bool bCropOnRes
 }
 #endif // __cplusplus
 
+#if (CV_MAJOR_VERSION < 5)
 inline int CopyResizeScaleOverlay(IplImage* overlayimg, IplImage* destimg, BOOL bCropOnResize)
 {
 	IplImage* resizedimg = NULL;
@@ -430,6 +437,7 @@ inline int CopyResizeScaleOverlay(IplImage* overlayimg, IplImage* destimg, BOOL 
 
 	return EXIT_SUCCESS;
 }
+#endif // (CV_MAJOR_VERSION < 5)
 
 #ifdef __cplusplus
 inline int CopyResizeScaleOverlayMat(cv::Mat& srcimg, cv::Mat& destimg, bool bCropOnResize)
@@ -514,6 +522,7 @@ inline int CopyResizeScaleOverlayMat(cv::Mat& srcimg, cv::Mat& destimg, bool bCr
 }
 #endif // __cplusplus
 
+#if (CV_MAJOR_VERSION < 5)
 inline void CorrectImageBorders(IplImage* image, int nbpixborder, unsigned char r0, unsigned char g0, unsigned char b0)
 {
 	int i = 0, j = 0, index = 0;
@@ -556,6 +565,7 @@ inline void CorrectImageBorders(IplImage* image, int nbpixborder, unsigned char 
 		}
 	}
 }
+#endif // (CV_MAJOR_VERSION < 5)
 
 inline void CorrectImageBordersRawBGR(unsigned char* data, int width, int height, int nbpixborder, unsigned char r0, unsigned char g0, unsigned char b0)
 {
@@ -596,6 +606,7 @@ inline void CorrectImageBordersRawBGR(unsigned char* data, int width, int height
 	}
 }
 
+#if (CV_MAJOR_VERSION < 5)
 /*
 Returns the estimated position and dimensions of an orange ball in a picture.
 
@@ -678,5 +689,6 @@ inline int orange_ball_detection(IplImage* pImg, int *X, int *Y, int *W, int *H)
 
 	return EXIT_SUCCESS;
 }
+#endif // (CV_MAJOR_VERSION < 5)
 
 #endif // !CVPROC_H
