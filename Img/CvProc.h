@@ -137,17 +137,17 @@ inline void CycleColorsMat(int& colorid, cv::Scalar& color, cv::Scalar defaultco
 #if (CV_MAJOR_VERSION < 5)
 inline int CopyOverlay(IplImage* overlayimg, IplImage* destimg)
 {
-	int i = overlayimg->imageSize-3;
+	int i = overlayimg->imageSize;
 
-	while (i >= 0)
+	while (i != 0)
 	{
+		i -= 3;
 		if (overlayimg->imageData[i]||overlayimg->imageData[i+1]||overlayimg->imageData[i+2]) 
 		{
 			destimg->imageData[i] = overlayimg->imageData[i];
 			destimg->imageData[i+1] = overlayimg->imageData[i+1];
 			destimg->imageData[i+2] = overlayimg->imageData[i+2];
 		}
-		i -= 3;
 	}
 
 	return EXIT_SUCCESS;
@@ -157,17 +157,17 @@ inline int CopyOverlay(IplImage* overlayimg, IplImage* destimg)
 #ifdef __cplusplus
 inline int CopyOverlayMat(cv::Mat& overlayimg, cv::Mat& destimg)
 {
-	int i = (int)overlayimg.total()-3;
+	size_t i = overlayimg.total()*3;
 
-	while (i >= 0)
+	while (i != 0)
 	{
+		i -= 3;
 		if (overlayimg.data[i]||overlayimg.data[i+1]||overlayimg.data[i+2])
 		{
 			destimg.data[i] = overlayimg.data[i];
 			destimg.data[i+1] = overlayimg.data[i+1];
 			destimg.data[i+2] = overlayimg.data[i+2];
 		}
-		i -= 3;
 	}
 
 	return EXIT_SUCCESS;
